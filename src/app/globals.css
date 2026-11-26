@@ -55,7 +55,12 @@
   --radius-xl: calc(var(--radius) + 8px);
 }
 * { box-sizing: border-box; }
-html { scrollbar-color: #b99a53 var(--background); scrollbar-width: thin; scroll-padding-top: 2rem; overflow-x: clip; }
+html { scroll-padding-top: 2rem; overflow-x: clip; }
+/* Standard scrollbar props only for browsers without ::-webkit-scrollbar (Firefox);
+   in Chrome they override the custom styles below and bring back the arrow buttons. */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: #b99a53 var(--background); scrollbar-width: thin; }
+}
 body {
   margin: 0;
   overflow-x: clip;
@@ -85,6 +90,7 @@ body::before {
 ::-webkit-scrollbar-track { background: var(--background); }
 ::-webkit-scrollbar-thumb { background: #b99a53; border: 2px solid var(--background); border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: #d6bb7c; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 a, button { -webkit-tap-highlight-color: transparent; }
 button, a { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }

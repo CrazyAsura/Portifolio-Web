@@ -119,7 +119,7 @@ export default function AboutSection({ locale }: { locale: Locale }) {
     suffix?: string;
   }> = [
     {
-      value: locale === 'pt' ? '+3 anos' : '+3 years',
+      value: locale === 'pt' ? '+5 anos' : '+5 years',
       target: 3,
       prefix: '+',
       suffix: locale === 'pt' ? ' anos' : ' years',

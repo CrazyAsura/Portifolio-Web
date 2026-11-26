@@ -47,6 +47,9 @@ export default function ProjectsSection({ projects, locale }: { projects: Projec
         <div className="grid gap-x-7 gap-y-10 md:grid-cols-2">
           {projects.map((project, index) => {
             const isFeatured = index === 0;
+            const imageAspect = project.imageAspect ?? 1.5;
+            // Wide screenshots (e.g. header + 3:1 hero) stack full-width instead of side-by-side.
+            const isWide = imageAspect > 1.8;
             const description =
               text.details[project.id as keyof typeof text.details] ?? project.description;
 
@@ -69,23 +72,28 @@ export default function ProjectsSection({ projects, locale }: { projects: Projec
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                   className={`surface-panel spotlight-card group rounded-[28px] p-2.5 transition-colors hover:border-primary/40 md:p-3.5 ${
-                    isFeatured
+                    isFeatured && !isWide
                       ? 'lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-stretch lg:gap-7 lg:p-4'
-                      : 'flex h-full flex-col justify-between'
+                      : isFeatured
+                        ? 'flex flex-col lg:p-4'
+                        : 'flex h-full flex-col justify-between'
                   }`}
                 >
                   {/* Image Container */}
                   <div
                     data-cursor="zoom"
                     onClick={openZoom}
-                    className="relative aspect-[1.5] cursor-pointer overflow-hidden rounded-[20px] border border-border/60 bg-card"
+                    className="relative cursor-pointer overflow-hidden rounded-[20px] border border-border/60 bg-card"
+                    style={{ aspectRatio: imageAspect }}
                   >
                     <Image
                       src={project.image}
                       alt={text.imageAlt(project.title)}
                       fill
                       sizes={
-                        isFeatured
+                        isFeatured && isWide
+                          ? '90vw'
+                          : isFeatured
                           ? '(max-width: 1023px) 90vw, 58vw'
                           : '(max-width: 767px) 90vw, 45vw'
                       }
@@ -130,7 +138,56 @@ export default function ProjectsSection({ projects, locale }: { projects: Projec
                   </div>
 
                   {/* Content Panel */}
-                  {isFeatured ? (
+                  {isFeatured && isWide ? (
+                    <div className="grid gap-8 px-2 pb-2 pt-6 lg:grid-cols-[1.35fr_1fr] lg:gap-12 lg:px-3 lg:pb-3 lg:pt-8">
+                      <div>
+                        <div className="mb-4 flex items-center gap-2 font-mono text-[10px] tracking-[.16em] uppercase text-primary">
+                          <Sparkles size={12} className="translate-y-[-0.5px]" />
+                          <span>{text.featured}</span>
+                        </div>
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="view"
+                          className="project-link inline-block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          <h3 className="text-3xl font-medium tracking-[-.045em] transition-colors group-hover:text-primary md:text-4xl">
+                            {project.title}
+                          </h3>
+                        </a>
+                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+                          {description}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col justify-between gap-8 lg:pt-8">
+                        <div className="flex flex-wrap gap-2">
+                          {project.tags.map(tag => (
+                            <Badge
+                              key={tag}
+                              className="bg-background/60 transition-colors group-hover:border-primary/35 group-hover:text-foreground"
+                            >
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
+                        <div className="border-t border-border/80 pt-5">
+                          <motion.a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ x: 4 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                            className="inline-flex items-center gap-2 font-mono text-xs tracking-wider uppercase text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                          >
+                            {text.exploreProject}
+                            <ArrowUpRight size={15} className="text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </motion.a>
+                        </div>
+                      </div>
+                    </div>
+                  ) : isFeatured ? (
                     <div className="flex flex-col justify-between px-2 pb-2 pt-5 lg:px-3 lg:py-4">
                       <div>
                         <div className="mb-4 flex items-center gap-2 font-mono text-[10px] tracking-[.16em] uppercase text-primary">

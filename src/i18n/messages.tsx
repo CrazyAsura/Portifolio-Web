@@ -21,9 +21,7 @@ export const messages = {
       visit: (title: string) => `Visitar ${title} (abre em nova aba)`, zoom: (title: string) => `Ampliar imagem de ${title}`,
       imageAlt: (title: string) => `Interface do projeto ${title}`,
       details: {
-        '1': 'Solução inteligente que une tecnologia e expertise humana para transformar a gestão financeira empresarial e pessoal.',
-        '2': 'Uma experiência de e-commerce de luxo construída com Next.js e design minimalista, oferecendo navegação fluida e integração de checkout.',
-        '3': 'Desenvolvimento de identidade digital e portfólio profissional para psicólogo clínico, focado em agendamentos e apresentação de serviços.',
+        '1': 'Portal do Programa Senac de Gratuidade em Sergipe, reunindo cursos disponíveis, diretrizes, editais e resultados. Participei de todo o ciclo do projeto, desde as reuniões de levantamento de requisitos com os stakeholders até a implantação.',
       },
     },
     about: {
@@ -63,9 +61,7 @@ export const messages = {
       visit: (title: string) => `Visit ${title} (opens in a new tab)`, zoom: (title: string) => `Enlarge image of ${title}`,
       imageAlt: (title: string) => `Interface for the ${title} project`,
       details: {
-        '1': 'A smart solution combining technology and human expertise to transform business and personal financial management.',
-        '2': 'A luxury e-commerce experience built with Next.js and minimalist design, with smooth navigation and checkout integration.',
-        '3': 'Digital identity and professional portfolio for a clinical psychologist, focused on appointments and service presentation.',
+        '1': "Portal for Senac Sergipe's Free Education Program (PSG), bringing together available courses, guidelines, public notices, and results. I took part in the full project lifecycle, from requirements-gathering meetings with stakeholders through deployment.",
       },
     },
     about: {

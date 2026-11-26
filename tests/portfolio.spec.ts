@@ -5,7 +5,7 @@ test('conteúdo, projetos e contatos aparecem sem JavaScript', async ({ browser 
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:3100');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Leon Mendonça');
-  await expect(page.getByRole('heading', { name: '+Contábil', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PSG Senac Sergipe', exact: true })).toBeVisible();
   await expect(page.locator('a[href="mailto:leoncdzt@gmail.com"]')).toBeVisible();
   await context.close();
 });
@@ -30,7 +30,7 @@ test('navegação, tema persistente e layout responsivo', async ({ page }) => {
   await page.getByRole('button', { name: 'Ativar tema escuro' }).click();
   await page.getByRole('link', { name: 'Explorar projetos' }).click();
   await expect.poll(() => page.locator('#projetos').evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(80);
-  await expect(page.locator('a.project-link')).toHaveCount(3);
+  await expect(page.locator('a.project-link')).toHaveCount(1);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: test.info().outputPath('portfolio.png'), fullPage: true });
   expect(errors).toEqual([]);
