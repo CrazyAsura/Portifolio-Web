@@ -8,6 +8,8 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Dock from '@/components/layout/Dock';
 import ScrollToTop from '@/components/effects/ScrollToTop';
+import ScrollProgress from '@/components/effects/ScrollProgress';
+import SiteLoader from '@/components/effects/SiteLoader';
 import { locales, type Locale } from '@/i18n/messages';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       };
 }
 
-const themeScript = `try{var p=localStorage.getItem('persist:portfolio-leon-v1');var m=p?JSON.parse(JSON.parse(p).theme).mode:'dark';m=m==='light'?'light':'dark';document.documentElement.classList.toggle('dark',m==='dark');document.documentElement.style.colorScheme=m}catch{};`;
+const themeScript = `try{var p=localStorage.getItem('persist:portfolio-leon-v1');var m=p?JSON.parse(JSON.parse(p).theme).mode:'dark';m=m==='light'?'light':'dark';document.documentElement.classList.toggle('dark',m==='dark');document.documentElement.style.colorScheme=m}catch{};try{if(sessionStorage.getItem('lt-loader-seen'))document.documentElement.classList.add('loader-skip')}catch{};`;
 
 export default async function RootLayout({
   children,
@@ -52,12 +54,17 @@ export default async function RootLayout({
 
   return (
     <html lang={locale === 'pt' ? 'pt-BR' : 'en'} className="dark" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <noscript><style>{'.site-loader{display:none!important}'}</style></noscript>
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}>
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-primary-foreground">
           {locale === 'pt' ? 'Pular para o conteúdo' : 'Skip to content'}
         </a>
         <Providers>
+          <SiteLoader label={locale === 'pt' ? 'Carregando portfólio' : 'Loading portfolio'} />
+          <ScrollProgress />
           <Header locale={locale} />
           <main id="conteudo">{children}</main>
           <Dock locale={locale} />

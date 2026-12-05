@@ -19,6 +19,7 @@ export default function Header({ locale }: { locale: Locale }) {
 
   const navLinks = [
     { href: '#projetos', label: text.projects },
+    { href: '#comentarios', label: text.testimonials },
     { href: '#sobre', label: text.about },
   ];
 

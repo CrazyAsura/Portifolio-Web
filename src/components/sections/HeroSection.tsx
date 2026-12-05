@@ -121,7 +121,7 @@ export default function HeroSection({ locale }: { locale: Locale }) {
               className="portrait-surface group relative aspect-[.91] cursor-pointer overflow-hidden rounded-[32px] border border-border/80 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)] transition-colors hover:border-primary/45 md:rounded-[40px]"
             >
               <Image
-                src="/profile-portifolio.jpeg"
+                src="/profile-portifolio.jpg"
                 alt={text.portrait}
                 fill
                 priority
@@ -166,7 +166,7 @@ export default function HeroSection({ locale }: { locale: Locale }) {
               <ArrowDown size={13} className="transition-transform duration-200 group-hover:translate-y-0.5 text-primary" />
             </motion.a>
             <div className="hidden items-center gap-3 font-mono text-[10px] tracking-[.12em] text-muted-foreground sm:flex">
-              {['NEXT.JS', 'NESTJS', 'TYPESCRIPT'].map((tech, idx) => (
+              {['SPEC-DRIVEN (SDD)', 'AI AGENTS', 'NEXT.JS', 'CLOUD & LOCAL'].map((tech, idx) => (
                 <span key={tech} className="flex items-center gap-3">
                   {idx > 0 && <span className="text-primary">/</span>}
                   <span className="transition-colors hover:text-foreground">{tech}</span>
@@ -180,7 +180,7 @@ export default function HeroSection({ locale }: { locale: Locale }) {
       <ImageZoomModal
         isOpen={isPhotoOpen}
         onClose={() => setIsPhotoOpen(false)}
-        src="/profile-portifolio.jpeg"
+        src="/profile-portifolio.jpg"
         alt={text.portrait}
         title="Leon Mendonça Trindade"
         subtitle={text.modalSubtitle}

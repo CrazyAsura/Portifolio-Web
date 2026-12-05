@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useState, type PointerEvent } from 'react';
-import { Home, User, Briefcase, Mail, Sun, Moon } from 'lucide-react';
+import { Home, User, Briefcase, MessageSquareQuote, Mail, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks/reduxHooks';
 import { toggleTheme } from '@/redux/slices/themeSlice';
 import { getMessages, type Locale } from '@/i18n/messages';
 
-const SECTION_IDS = ['inicio', 'projetos', 'sobre', 'contatos'] as const;
+const SECTION_IDS = ['inicio', 'projetos', 'comentarios', 'sobre', 'contatos'] as const;
 
 export default function Dock({ locale }: { locale: Locale }) {
   const dispatch = useAppDispatch();
@@ -19,6 +19,7 @@ export default function Dock({ locale }: { locale: Locale }) {
   const items = [
     { name: text.home, href: '#inicio', icon: Home },
     { name: text.projects, href: '#projetos', icon: Briefcase },
+    { name: text.testimonials, href: '#comentarios', icon: MessageSquareQuote },
     { name: text.about, href: '#sobre', icon: User },
     { name: text.contact, href: '#contatos', icon: Mail },
   ];
@@ -93,7 +94,7 @@ export default function Dock({ locale }: { locale: Locale }) {
       }}
       style={{ position: 'fixed' }}
       aria-label={text.label}
-      className="surface-panel fixed inset-x-0 bottom-5 z-50 mx-auto flex w-max max-w-[calc(100vw-24px)] items-center gap-1 rounded-full p-1.5 backdrop-blur-md"
+      className="surface-panel fixed inset-x-0 bottom-5 z-50 mx-auto flex w-max max-w-[calc(100vw-24px)] items-center gap-0.5 rounded-full p-1.5 backdrop-blur-md"
     >
       {items.map(({ name, href, icon: Icon }) => {
         const isActive = activeSection === href;
@@ -127,7 +128,7 @@ export default function Dock({ locale }: { locale: Locale }) {
               onClick={() => setActiveSection(href)}
               whileTap={{ scale: 0.92 }}
               transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-              className={`relative flex size-10 items-center justify-center rounded-full transition-[color,transform] duration-200 md:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+              className={`relative flex size-9 items-center justify-center rounded-full transition-[color,transform] duration-200 sm:size-10 md:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                 isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -179,7 +180,7 @@ export default function Dock({ locale }: { locale: Locale }) {
           aria-label={mode === 'dark' ? text.light : text.dark}
           whileTap={{ scale: 0.92 }}
           transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-          className="relative flex size-10 items-center justify-center rounded-full text-primary transition-transform duration-200 md:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="relative flex size-9 items-center justify-center rounded-full text-primary transition-transform duration-200 sm:size-10 md:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           {hoveredItem === 'theme' && (
             <span className="pointer-events-none absolute inset-0 rounded-full bg-accent transition-opacity duration-150" />

@@ -3,22 +3,35 @@
 import { useEffect, useRef, useState, type ComponentType, type MouseEvent } from 'react';
 import { animate, motion } from 'motion/react';
 import {
+  Bot,
   ClipboardCheck,
+  Cloud,
+  DatabaseZap,
+  FileCheck2,
+  GitBranch,
   GraduationCap,
   KeyRound,
   LayoutTemplate,
+  Link2,
   Lock,
+  MessageSquareCode,
   Network,
   PenTool,
+  Puzzle,
   Radio,
   RefreshCw,
+  Server,
   ShieldCheck,
+  Sparkles,
+  Users,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import Reveal from '@/components/effects/Reveal';
 import { getMessages, type Locale } from '@/i18n/messages';
 
 const deviconSkills: Record<string, string> = {
+  Docker: 'devicon-docker-plain',
+  Vercel: 'devicon-vercel-original',
   'Next.js': 'devicon-nextjs-original',
   Expo: 'devicon-expo-original',
   'Redux Toolkit': 'devicon-redux-original',
@@ -35,6 +48,21 @@ const deviconSkills: Record<string, string> = {
 };
 
 const lucideSkills: Record<string, ComponentType<{ size?: number; className?: string }>> = {
+  'Spec-Driven Development (SDD)': FileCheck2,
+  'Agentes de IA': Bot,
+  'AI Agents': Bot,
+  Chatbots: MessageSquareCode,
+  'Criação de Agentes & Plugins': Puzzle,
+  'Agent & Plugin Creation': Puzzle,
+  LangChain: Link2,
+  LangGraph: GitBranch,
+  CrewAI: Users,
+  LlamaIndex: DatabaseZap,
+  AgentScope: Sparkles,
+  'Deploy Local / On-Premise': Server,
+  'Local / On-Premise Deploy': Server,
+  'Deploy em Nuvem': Cloud,
+  'Cloud Deployment': Cloud,
   'React Query': RefreshCw,
   Zod: ShieldCheck,
   'React Hook Form': ClipboardCheck,
@@ -95,18 +123,26 @@ export default function AboutSection({ locale }: { locale: Locale }) {
   const categories = [
     {
       title: text.categories[0],
-      skills: ['Next.js', 'Expo', 'React Query', 'Zod', 'React Hook Form', 'Redux Toolkit'],
+      skills: [...text.aiSkills],
     },
     {
       title: text.categories[1],
-      skills: ['NestJS', 'ASP.NET Core', 'Java Spring Boot', 'JWT', 'WebSockets', 'Kafka', 'Redis', 'Argon2'],
+      skills: [...text.deploySkills],
     },
     {
       title: text.categories[2],
-      skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQL Server'],
+      skills: ['Next.js', 'Expo', 'React Query', 'Zod', 'React Hook Form', 'Redux Toolkit'],
     },
     {
       title: text.categories[3],
+      skills: ['NestJS', 'ASP.NET Core', 'Java Spring Boot', 'JWT', 'WebSockets', 'Kafka', 'Redis', 'Argon2'],
+    },
+    {
+      title: text.categories[4],
+      skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQL Server'],
+    },
+    {
+      title: text.categories[5],
       skills: ['Figma', 'Framer', 'DBDiagram', 'Excalidraw'],
     },
   ];
@@ -120,7 +156,7 @@ export default function AboutSection({ locale }: { locale: Locale }) {
   }> = [
     {
       value: locale === 'pt' ? '+5 anos' : '+5 years',
-      target: 3,
+      target: 5,
       prefix: '+',
       suffix: locale === 'pt' ? ' anos' : ' years',
       label: text.stats[0],
@@ -150,7 +186,7 @@ export default function AboutSection({ locale }: { locale: Locale }) {
         <div>
           <Reveal delay={0.05}>
             <p className="eyebrow mb-5">
-              <span className="text-primary">02 /</span> {text.eyebrow}
+              <span className="text-primary">03 /</span> {text.eyebrow}
             </p>
             <h2 id="about-title" className="section-heading">
               {text.headingA}
@@ -161,8 +197,9 @@ export default function AboutSection({ locale }: { locale: Locale }) {
 
           <Reveal delay={0.14}>
             <div className="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground">
-              <p>{text.paragraphs[0]}</p>
-              <p>{text.paragraphs[1]}</p>
+              {text.paragraphs.map(paragraph => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </Reveal>
 
@@ -192,7 +229,7 @@ export default function AboutSection({ locale }: { locale: Locale }) {
             </dl>
           </Reveal>
 
-          <Reveal delay={0.3}>
+          <Reveal delay={0.26}>
             <motion.div
               onMouseMove={handleCardMouseMove}
               whileHover={{ y: -2 }}
@@ -200,7 +237,24 @@ export default function AboutSection({ locale }: { locale: Locale }) {
               className="spotlight-card mt-8 overflow-hidden rounded-2xl border border-border bg-background/50 p-5 backdrop-blur-sm transition-colors hover:border-primary/40"
             >
               <div className="mb-3 flex items-center gap-2.5">
-                <GraduationCap size={15} className="translate-y-[-0.5px] text-primary" />
+                <Cloud size={15} aria-hidden="true" className="translate-y-[-0.5px] text-primary" />
+                <p className="eyebrow">{text.deployTitle}</p>
+              </div>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {text.deployDetail}
+              </p>
+            </motion.div>
+          </Reveal>
+
+          <Reveal delay={0.3}>
+            <motion.div
+              onMouseMove={handleCardMouseMove}
+              whileHover={{ y: -2 }}
+              transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+              className="spotlight-card mt-4 overflow-hidden rounded-2xl border border-border bg-background/50 p-5 backdrop-blur-sm transition-colors hover:border-primary/40"
+            >
+              <div className="mb-3 flex items-center gap-2.5">
+                <GraduationCap size={15} aria-hidden="true" className="translate-y-[-0.5px] text-primary" />
                 <p className="eyebrow">{text.education}</p>
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground">

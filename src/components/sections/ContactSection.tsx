@@ -41,7 +41,7 @@ export default function ContactSection({ contacts, locale }: { contacts: Contact
     <section id="contatos" aria-labelledby="contact-title" className="section-shell py-24 md:py-32">
       <Reveal delay={0.05}>
         <p className="eyebrow mb-6">
-          <span className="text-primary">03 /</span> {text.eyebrow}
+          <span className="text-primary">04 /</span> {text.eyebrow}
         </p>
       </Reveal>
 
