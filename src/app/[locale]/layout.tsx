@@ -29,16 +29,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
 
+  const shared: Metadata = {
+    alternates: { languages: { 'pt-BR': '/pt', en: '/en' } },
+    verification: { google: 'qfi24LQfFj7o4lUA-jPK-bH7Ob9K2KGmyortzW53CCk' },
+  };
+
   return locale === 'en'
     ? {
+        ...shared,
         title: 'Leon Mendonça Trindade | Portfolio',
         description: 'Portfolio of Leon Mendonça Trindade — Software Engineer. Projects, technologies, and contact.',
-        alternates: { languages: { 'pt-BR': '/pt', en: '/en' } },
       }
     : {
+        ...shared,
         title: 'Leon Mendonça Trindade | Portfólio',
         description: 'Portfólio de Leon Mendonça Trindade — Software Engineer. Projetos, tecnologias e contato.',
-        alternates: { languages: { 'pt-BR': '/pt', en: '/en' } },
       };
 }
 
