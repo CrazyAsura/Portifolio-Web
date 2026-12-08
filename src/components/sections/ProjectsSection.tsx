@@ -68,7 +68,7 @@ export default function ProjectsSection({
           </Reveal>
         </div>
 
-        <div className="grid gap-x-7 gap-y-10 md:grid-cols-2">
+        <ul role="list" className="grid gap-x-7 gap-y-10 md:grid-cols-2">
           {visibleItems.map((project, index) => {
             const isFeatured = index === 0;
             const spanFull = shouldSpanFullGridRow(index, visibleItems.length, true);
@@ -360,7 +360,7 @@ export default function ProjectsSection({
 
             if (index >= initialLimit) {
               return (
-                <motion.div
+                <motion.li
                   key={project.id}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -368,21 +368,19 @@ export default function ProjectsSection({
                   className={spanFull ? 'md:col-span-2' : ''}
                 >
                   {card}
-                </motion.div>
+                </motion.li>
               );
             }
 
             return (
-              <Reveal
-                key={project.id}
-                delay={0.1 + (index % 2) * 0.12}
-                className={spanFull ? 'md:col-span-2' : ''}
-              >
-                {card}
-              </Reveal>
+              <li key={project.id} className={spanFull ? 'md:col-span-2' : ''}>
+                <Reveal delay={0.1 + (index % 2) * 0.12} className="h-full">
+                  {card}
+                </Reveal>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
         {(hasMore || canCollapse) && (
           <div className="mt-10 flex justify-center">

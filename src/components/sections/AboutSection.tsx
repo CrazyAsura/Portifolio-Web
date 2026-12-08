@@ -271,43 +271,44 @@ export default function AboutSection({ locale }: { locale: Locale }) {
                 <span className="font-mono text-[10px] text-primary">0{i + 1}</span>
                 <h3 className="text-lg font-medium tracking-tight">{category.title}</h3>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <ul role="list" aria-label={category.title} className="flex flex-wrap gap-2">
                 {category.skills.map((skill, skillIdx) => {
                   const devicon = deviconSkills[skill];
                   const LucideIcon = lucideSkills[skill];
 
                   return (
-                    <Reveal
-                      key={skill}
-                      delay={0.08 + i * 0.06 + skillIdx * 0.035}
-                      distance={12}
-                      duration={0.45}
-                    >
-                      <motion.div
-                        whileHover={{ scale: 1.05, y: -2 }}
-                        whileTap={{ scale: 0.96 }}
-                        transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                    <li key={skill}>
+                      <Reveal
+                        delay={0.08 + i * 0.06 + skillIdx * 0.035}
+                        distance={12}
+                        duration={0.45}
                       >
-                        <Badge className="group/badge bg-background/70 px-3.5 py-1.5 transition-colors hover:border-primary/50 hover:text-foreground">
-                          {devicon ? (
-                            <i
-                              aria-hidden="true"
-                              className={`${devicon} mr-2 text-sm text-primary/85 transition-colors group-hover/badge:text-primary`}
-                            />
-                          ) : LucideIcon ? (
-                            <LucideIcon
-                              size={13}
-                              aria-hidden="true"
-                              className="mr-2 translate-y-[-0.5px] text-primary/85 transition-colors group-hover/badge:text-primary"
-                            />
-                          ) : null}
-                          {skill}
-                        </Badge>
-                      </motion.div>
-                    </Reveal>
+                        <motion.div
+                          whileHover={{ scale: 1.05, y: -2 }}
+                          whileTap={{ scale: 0.96 }}
+                          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                        >
+                          <Badge className="group/badge bg-background/70 px-3.5 py-1.5 transition-colors hover:border-primary/50 hover:text-foreground">
+                            {devicon ? (
+                              <i
+                                aria-hidden="true"
+                                className={`${devicon} mr-2 text-sm text-primary/85 transition-colors group-hover/badge:text-primary`}
+                              />
+                            ) : LucideIcon ? (
+                              <LucideIcon
+                                size={13}
+                                aria-hidden="true"
+                                className="mr-2 translate-y-[-0.5px] text-primary/85 transition-colors group-hover/badge:text-primary"
+                              />
+                            ) : null}
+                            {skill}
+                          </Badge>
+                        </motion.div>
+                      </Reveal>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </Reveal>
           ))}
         </div>

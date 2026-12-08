@@ -62,7 +62,7 @@ export default function TestimonialsSection({
         </Reveal>
       </div>
 
-      <div className="grid gap-7 md:grid-cols-2">
+      <ul role="list" className="grid gap-7 md:grid-cols-2">
         {visibleItems.map((item, index) => {
           const spanFull = shouldSpanFullGridRow(index, visibleItems.length, false);
           const indexBadge = formatIndexBadge(index);
@@ -111,7 +111,7 @@ export default function TestimonialsSection({
 
           if (index >= initialLimit) {
             return (
-              <motion.div
+              <motion.li
                 key={item.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -119,21 +119,19 @@ export default function TestimonialsSection({
                 className={spanFull ? 'md:col-span-2' : ''}
               >
                 {card}
-              </motion.div>
+              </motion.li>
             );
           }
 
           return (
-            <Reveal
-              key={item.id}
-              delay={0.1 + (index % 2) * 0.12}
-              className={spanFull ? 'md:col-span-2' : ''}
-            >
-              {card}
-            </Reveal>
+            <li key={item.id} className={spanFull ? 'md:col-span-2' : ''}>
+              <Reveal delay={0.1 + (index % 2) * 0.12} className="h-full">
+                {card}
+              </Reveal>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
       {(hasMore || canCollapse) && (
         <div className="mt-10 flex justify-center">

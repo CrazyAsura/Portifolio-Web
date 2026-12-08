@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { keywords, siteName, siteUrl } from '@/lib/site';
 import { notFound } from 'next/navigation';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import '../globals.css';
@@ -29,23 +30,67 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
 
-  const shared: Metadata = {
-    alternates: { languages: { 'pt-BR': '/pt', en: '/en' } },
-    verification: { google: 'qfi24LQfFj7o4lUA-jPK-bH7Ob9K2KGmyortzW53CCk' },
+  const isEn = locale === 'en';
+  const title = isEn ? 'Leon Mendonça Trindade | Software Engineer Portfolio' : 'Leon Mendonça Trindade | Portfólio de Software Engineer';
+  const description = isEn
+    ? 'Portfolio of Leon Mendonça Trindade, Software Engineer building web apps with Next.js, React, TypeScript, ASP.NET Core and AI agents. See projects, client feedback and contact.'
+    : 'Portfólio de Leon Mendonça Trindade, Software Engineer que desenvolve aplicações web com Next.js, React, TypeScript, ASP.NET Core e agentes de IA. Veja projetos, depoimentos e contato.';
+  const ogImage = {
+    url: '/profile-portifolio.jpg',
+    alt: isEn ? 'Portrait of Leon Mendonça Trindade' : 'Retrato de Leon Mendonça Trindade',
   };
 
-  return locale === 'en'
-    ? {
-        ...shared,
-        title: 'Leon Mendonça Trindade | Portfolio',
-        description: 'Portfolio of Leon Mendonça Trindade — Software Engineer. Projects, technologies, and contact.',
-      }
-    : {
-        ...shared,
-        title: 'Leon Mendonça Trindade | Portfólio',
-        description: 'Portfólio de Leon Mendonça Trindade — Software Engineer. Projetos, tecnologias e contato.',
-      };
+  return {
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    applicationName: siteName,
+    keywords,
+    authors: [{ name: siteName, url: siteUrl }],
+    creator: siteName,
+    publisher: siteName,
+    category: 'technology',
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { 'pt-BR': '/pt', en: '/en', 'x-default': '/pt' },
+    },
+    openGraph: {
+      type: 'profile',
+      url: `/${locale}`,
+      siteName,
+      title,
+      description,
+      locale: isEn ? 'en_US' : 'pt_BR',
+      alternateLocale: isEn ? ['pt_BR'] : ['en_US'],
+      firstName: 'Leon',
+      lastName: 'Mendonça Trindade',
+      images: [ogImage],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImage],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+    },
+    formatDetection: { telephone: false },
+    verification: { google: 'qfi24LQfFj7o4lUA-jPK-bH7Ob9K2KGmyortzW53CCk' },
+  };
 }
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  colorScheme: 'dark light',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#141513' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f3ed' },
+  ],
+};
 
 const themeScript = `try{var p=localStorage.getItem('persist:portfolio-leon-v1');var m=p?JSON.parse(JSON.parse(p).theme).mode:'dark';m=m==='light'?'light':'dark';document.documentElement.classList.toggle('dark',m==='dark');document.documentElement.style.colorScheme=m}catch{};try{if(sessionStorage.getItem('lt-loader-seen'))document.documentElement.classList.add('loader-skip')}catch{};`;
 
