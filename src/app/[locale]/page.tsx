@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import RepositoryFactory from '@/core/factories/repositoryFactory';
 import HeroSection from '@/components/sections/HeroSection';
+import VideoSection from '@/components/sections/VideoSection';
 import AboutSection from '@/components/sections/AboutSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
@@ -95,6 +96,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
     <HeroSection locale={locale} />
+    <VideoSection locale={locale} />
     <ProjectsSection projects={projects} locale={locale} />
     <TestimonialsSection testimonials={testimonials} locale={locale} />
     <AboutSection locale={locale} />

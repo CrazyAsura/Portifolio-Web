@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'motion/react';
-import { ArrowUpRight, Maximize2 } from 'lucide-react';
+import { ArrowUpRight, Maximize2, Play } from 'lucide-react';
 
-type CursorMode = 'default' | 'interactive' | 'zoom' | 'view';
+type CursorMode = 'default' | 'interactive' | 'zoom' | 'view' | 'play';
 
 export default function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
@@ -33,6 +33,10 @@ export default function CustomCursor() {
 
     const onMouseMove = (e: MouseEvent) => {
       if (!media.matches) return;
+      if (document.fullscreenElement) {
+        disableCursor();
+        return;
+      }
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
       document.documentElement.classList.add('custom-cursor');
@@ -44,15 +48,22 @@ export default function CustomCursor() {
         return;
       }
 
-      if (target.closest('a, button, [role="button"], input, select, textarea')) {
+      if (target.closest('a, button, [role="button"], [role="slider"], input, select, textarea')) {
         const explicitMode = target.closest('[data-cursor]')?.getAttribute('data-cursor');
         if (explicitMode === 'zoom') {
           setCursorMode('zoom');
+        } else if (explicitMode === 'play') {
+          setCursorMode('play');
         } else if (explicitMode === 'view') {
           setCursorMode('view');
         } else {
           setCursorMode('interactive');
         }
+        return;
+      }
+
+      if (target.closest('[data-cursor="play"]')) {
+        setCursorMode('play');
         return;
       }
 
@@ -83,6 +94,9 @@ export default function CustomCursor() {
     const onMediaChange = () => {
       if (!media.matches) disableCursor();
     };
+    const onFullscreenChange = () => {
+      if (document.fullscreenElement) disableCursor();
+    };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
     window.addEventListener('mousedown', onMouseDown);
@@ -91,6 +105,7 @@ export default function CustomCursor() {
     document.addEventListener('mouseleave', onMouseLeave);
     document.addEventListener('mouseenter', onMouseEnter);
     media.addEventListener('change', onMediaChange);
+    document.addEventListener('fullscreenchange', onFullscreenChange);
 
     return () => {
       disableCursor();
@@ -101,12 +116,13 @@ export default function CustomCursor() {
       document.removeEventListener('mouseleave', onMouseLeave);
       document.removeEventListener('mouseenter', onMouseEnter);
       media.removeEventListener('change', onMediaChange);
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
     };
   }, [mouseX, mouseY]);
 
   if (!isVisible) return null;
 
-  const isExpanded = cursorMode === 'zoom' || cursorMode === 'view';
+  const isExpanded = cursorMode === 'zoom' || cursorMode === 'view' || cursorMode === 'play';
   const isInteractive = cursorMode !== 'default';
 
   return (
@@ -141,6 +157,17 @@ export default function CustomCursor() {
               transition={{ duration: 0.15 }}
             >
               <Maximize2 size={14} />
+            </motion.span>
+          )}
+          {cursorMode === 'play' && (
+            <motion.span
+              key="play"
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 0.62 }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              transition={{ duration: 0.15 }}
+            >
+              <Play size={15} className="ml-px fill-current" />
             </motion.span>
           )}
           {cursorMode === 'view' && (
