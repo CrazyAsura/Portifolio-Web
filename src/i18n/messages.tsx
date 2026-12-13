@@ -231,7 +231,7 @@ export const messages = {
       headingB: 'Leon.',
       description: 'In under two minutes: my journey, how I work and what I have built.',
       label: 'Introduction video of Leon Mendonça Trindade',
-      note: 'Narrated in Brazilian Portuguese',
+      note: 'Narrated by an AI clone of my own voice',
       player: {
         play: 'Play',
         pause: 'Pause',

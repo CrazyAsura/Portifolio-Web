@@ -8,6 +8,8 @@ import { getMessages, type Locale } from '@/i18n/messages';
 
 export default function VideoSection({ locale }: { locale: Locale }) {
   const text = getMessages(locale).video;
+  // Versão em inglês: mesma montagem, telas e narração (voz clonada do Leon) em inglês.
+  const base = locale === 'en' ? '/video/apresentacao-leon-en' : '/video/apresentacao-leon';
 
   const handleCardMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -39,13 +41,14 @@ export default function VideoSection({ locale }: { locale: Locale }) {
         >
           <VideoPlayer
             title={text.label}
-            poster="/video/apresentacao-leon-poster.jpg"
+            key={locale}
+            poster={`${base}-poster.jpg`}
             sources={[
-              { label: '1080p', height: 1080, src: '/video/apresentacao-leon-1080p.mp4' },
-              { label: '720p', height: 720, src: '/video/apresentacao-leon-720p.mp4' },
-              { label: '480p', height: 480, src: '/video/apresentacao-leon-480p.mp4' },
+              { label: '1080p', height: 1080, src: `${base}-1080p.mp4` },
+              { label: '720p', height: 720, src: `${base}-720p.mp4` },
+              { label: '480p', height: 480, src: `${base}-480p.mp4` },
             ]}
-            thumbnails={{ src: '/video/apresentacao-leon-thumbs.jpg', interval: 2, columns: 10, width: 192, height: 108 }}
+            thumbnails={{ src: `${base}-thumbs.jpg`, interval: 2, columns: 10, width: 192, height: 108 }}
             labels={text.player}
           />
         </div>
