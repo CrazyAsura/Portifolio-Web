@@ -93,13 +93,16 @@ export const messages = {
       titles: {
         '1': 'PSG Senac Sergipe',
         '2': 'Portfólio Matheus Mendonça',
+        '3': 'Rede de Talentos Senac',
       } as Record<string, string>,
       categories: {
         '1': 'Educação & Institucional',
         '2': 'Identidade Digital & Acadêmico',
+        '3': 'Empregabilidade & Institucional',
       } as Record<string, string>,
       details: {
         '1': 'Portal do Programa Senac de Gratuidade em Sergipe, reunindo cursos disponíveis, diretrizes, editais e resultados. Participei de todo o ciclo do projeto, desde as reuniões de levantamento de requisitos com os stakeholders até a implantação.',
+        '3': 'Plataforma Rede de Talentos do Senac Sergipe, que conecta egressos dos cursos do Senac às empresas com vagas abertas, reunindo cadastro de currículos, divulgação de vagas e acompanhamento das inscrições. Participei de todo o ciclo do projeto, desde as reuniões de levantamento de requisitos com os stakeholders até a implantação.',
         '2': 'Portfólio acadêmico e curricular desenvolvido para estudante de Psicologia, estruturado para apresentar vivências em estágio clínico supervisionado, inclusão escolar e trajetória formativa com leitura clara em qualquer tela.',
       } as Record<string, string>,
     },
@@ -274,13 +277,16 @@ export const messages = {
       titles: {
         '1': 'PSG Senac Sergipe',
         '2': 'Matheus Mendonça Portfolio',
+        '3': 'Senac Talent Network',
       } as Record<string, string>,
       categories: {
         '1': 'Education & Institutional',
         '2': 'Digital Identity & Academic',
+        '3': 'Employability & Institutional',
       } as Record<string, string>,
       details: {
         '1': "Portal for Senac Sergipe's Free Education Program (PSG), bringing together available courses, guidelines, public notices, and results. I took part in the full project lifecycle, from requirements-gathering meetings with stakeholders through deployment.",
+        '3': "Senac Sergipe's Talent Network (Rede de Talentos), a platform that connects graduates of Senac courses with companies that have open positions, bringing together résumé registration, job postings, and application tracking. I took part in the full project lifecycle, from requirements-gathering meetings with stakeholders through deployment.",
         '2': 'Academic and curriculum portfolio built for a Psychology student, structured to present supervised clinical internship experience, school inclusion work, and academic background clearly on every screen.',
       } as Record<string, string>,
     },

@@ -7,6 +7,7 @@ test('conteúdo, projetos e contatos aparecem sem JavaScript', async ({ browser 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Leon Mendonça');
   await expect(page.getByRole('heading', { name: 'PSG Senac Sergipe', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Portfólio Matheus Mendonça', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Rede de Talentos Senac', exact: true })).toBeVisible();
 
   const testimonials = page.locator('#comentarios');
   await expect(testimonials.locator('cite')).toHaveText('Matheus');
@@ -49,7 +50,8 @@ test('navegação, tema persistente e layout responsivo', async ({ page }) => {
   await page.getByRole('button', { name: 'Ativar tema escuro' }).click();
   await page.getByRole('link', { name: 'Explorar projetos' }).click();
   await expect.poll(() => page.locator('#projetos').evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(80);
-  await expect(page.locator('a.project-link')).toHaveCount(2);
+  await expect(page.locator('a.project-link')).toHaveCount(3);
+  await expect(page.locator('#projetos a.project-link[href="https://redetalentos.se.senac.br"]')).toHaveCount(1);
 
   const matheusLink = page.locator('#projetos a.project-link[href="https://portifolio-matheus-mt.vercel.app/"]');
   await matheusLink.scrollIntoViewIfNeeded();

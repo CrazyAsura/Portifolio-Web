@@ -16,6 +16,18 @@ export class StaticProjectRepository implements ProjectRepository {
       imageAspect: 2880 / 1248,
     },
     {
+      id: '3',
+      title: 'Rede de Talentos Senac',
+      category: 'Empregabilidade & Institucional',
+      description:
+        'Plataforma do Senac Sergipe que conecta egressos às empresas com vagas abertas. Participei de todo o ciclo, das reuniões de levantamento de requisitos com os stakeholders até a implantação.',
+      image: '/rede-talentos-image.jpeg',
+      link: 'https://redetalentos.se.senac.br',
+      tags: ['Next.js', 'Spring Boot'],
+      objectPosition: 'top',
+      imageAspect: 1.6,
+    },
+    {
       id: '2',
       title: 'Portfólio Matheus Mendonça',
       category: 'Identidade Digital & Acadêmico',
